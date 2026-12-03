@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+# tools/search altında derlenen arama programları
+tools/search/*
+!tools/search/*.c
+!tools/search/*.py
+# elle derlemelerin artıkları
+*.lst
+*.o
+*.exe
+# Windows
+Thumbs.db
+desktop.ini
+# push betikleri
+ilk-push.bat
+push.bat

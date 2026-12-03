@@ -1,0 +1,789 @@
+# Test runs, 2026-12-02, after the castling fix and the size round (fullchess 487 B, fullchess-cpu 477 B).
+# Referee: python-chess (reads the screen). Boot sectors start with random register values (BOOTREGS=hostile).
+# Promotion keys: boot sector by scan code (B/N/R keys), DOS by letter (either case); every other key = queen.
+#
+# Part 1: bash test.sh, the long regression with fixed seeds. Every line is identical to the run of
+# 2026-11-25 (same moves, captures, mates and stalemates in every game): the smaller code plays the same.
+# Time: boot about 3 min, DOS about 7 min (including 3- and 4-ply).
+
+## boot sector (.bin)
+fullchess.bin targeted         failing: 0
+fullchess.bin random           40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fullchess.bin random(quiet)    40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, fifty=6
+fullchess.bin promotion keys   129 keys, 0 failing
+fullchess-cpu.bin              30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move 1467/1712, mates=0, stalemates=1, bot-spun=0
+fullchess-cpu.bin (mate-seeking) 20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 862/977, mates=5, stalemates=0, bot-spun=5
+fullchess-cpu.bin bot promotion 10 keys, 0 failing
+2p.bin targeted                failing: 0
+2p.bin random                  60 games, 0 failing; moves=5279, illegal=2866, mate=1, stale=2, castle=27, ep=7, promo=19
+2p.bin promotion keys          129 keys, 0 failing
+2p50.bin promotion keys        129 keys, 0 failing
+2pflip.bin promotion keys      129 keys, 0 failing
+2plight.bin promotion keys     129 keys, 0 failing
+2plightr.bin promotion keys    129 keys, 0 failing
+2p50.bin targeted              failing: 0
+2p50.bin random(quiet)         40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, fifty=6
+2pflip.bin targeted            failing: 0
+2pflip.bin random              40 games, 0 failing; moves=3351, illegal=1774, mate=2, stale=1, castle=24, ep=5, promo=19
+2plight.bin targeted           failing: 0
+2plight.bin random             60 games, 0 failing; moves=5166, illegal=2863, mate=3, stale=2, castle=22, ep=18, promo=29
+2plightr.bin targeted          failing: 0
+2plightr.bin random            40 games, 0 failing; moves=3059, illegal=1690, mate=1, stale=3, castle=23, ep=10, promo=15
+cpu2.bin                       30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move 1579/1620, mates=5, stalemates=1, bot-spun=0
+cpu2.bin (mate-seeking)        20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move 1255/1277, mates=3, stalemates=1, bot-spun=0
+cpu2or.bin                     30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move 1387/1462, mates=2, stalemates=2, bot-spun=0
+cpu2or.bin (mate-seeking)      20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move 1230/1275, mates=0, stalemates=2, bot-spun=0
+cpu3or.bin                     6 games, 0 failing; bot moves=181, bot captures=62, bot picked a top-2ply-material move 127/181, mates=6, stalemates=0, bot-spun=0
+cpu3or.bin bot promotion       10 keys, 0 failing
+cpu3.bin                       6 games, 0 failing; bot moves=220, bot captures=77, bot picked a top-2ply-material move 151/220, mates=4, stalemates=0, bot-spun=0   (new line: the 3-ply version now fits in the boot sector)
+
+## DOS (.com)
+fchess.com targeted            failing: 0
+fchess.com random              40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fchess.com random(quiet)       40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, fifty=6
+fchess.com promotion keys      129 keys, 0 failing
+fcvscpu.com                    30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move 1467/1712, mates=0, stalemates=1, bot-spun=0
+fcvscpu.com (mate-seeking)     20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 862/977, mates=5, stalemates=0, bot-spun=5
+fcvscpu.com bot promotion      10 keys, 0 failing
+2p.com targeted                failing: 0
+2p.com random                  60 games, 0 failing; moves=5279, illegal=2866, mate=1, stale=2, castle=27, ep=7, promo=19
+2p.com promotion keys          129 keys, 0 failing
+2p50.com promotion keys        129 keys, 0 failing
+2pflip.com promotion keys      129 keys, 0 failing
+2plight.com promotion keys     129 keys, 0 failing
+2plightr.com promotion keys    129 keys, 0 failing
+2p50.com targeted              failing: 0
+2p50.com random(quiet)         40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, fifty=6
+2pflip.com targeted            failing: 0
+2pflip.com random              40 games, 0 failing; moves=3351, illegal=1774, mate=2, stale=1, castle=24, ep=5, promo=19
+2plight.com targeted           failing: 0
+2plight.com random             60 games, 0 failing; moves=5166, illegal=2863, mate=3, stale=2, castle=22, ep=18, promo=29
+2plightr.com targeted          failing: 0
+2plightr.com random            40 games, 0 failing; moves=3059, illegal=1690, mate=1, stale=3, castle=23, ep=10, promo=15
+cpu2.com                       30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move 1579/1620, mates=5, stalemates=1, bot-spun=0
+cpu2.com (mate-seeking)        20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move 1255/1277, mates=3, stalemates=1, bot-spun=0
+cpu2or.com                     30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move 1387/1462, mates=2, stalemates=2, bot-spun=0
+cpu2or.com (mate-seeking)      20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move 1230/1275, mates=0, stalemates=2, bot-spun=0
+cpu3or.com                     6 games, 0 failing; bot moves=181, bot captures=62, bot picked a top-2ply-material move 127/181, mates=6, stalemates=0, bot-spun=0
+cpu3or.com bot promotion       10 keys, 0 failing
+cpu3.com                       6 games, 0 failing; bot moves=220, bot captures=77, bot picked a top-2ply-material move 151/220, mates=4, stalemates=0, bot-spun=0
+cpu4.com                       4 games, 0 failing; bot moves=100, bot captures=44, bot picked a top-2ply-material move 63/100, mates=4, stalemates=0, bot-spun=0
+cpu4or.com                     4 games, 0 failing; bot moves=119, bot captures=45, bot picked a top-2ply-material move 91/119, mates=1, stalemates=2, bot-spun=0
+
+# Part 2: python3 tools/check.py full (2 jobs at a time, 54 min). 110 of 110 tests passed.
+# perft: the program's own move generator on the 6 standard positions + Position 4 mirrored,
+# depth 4 (3 for the 3- and 4-ply computers), child positions compared with python-chess to depth 2.
+# keys: wrong, missing and stray keys (tools/inputfuzz.py), plus the Enter recovery rule.
+# This run was made before the shared direction bytes were taken out of the two-player source
+# (2 bytes back). After that change: check.py quick on the six two-player versions 60/60, perft d4 on
+# fullchess.bin and fchess.com exact, test.sh's fullchess.bin random line identical.
+
+2p.bin           keys         ok       5 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+2p.bin           perft        ok     271 s  perft d4 (verified to d2), 7 positions: 0 failing  [271 s]
+2p.bin           promotion    ok       3 s  129 keys, 0 failing
+2p.bin           random       ok      10 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+2p.bin           targeted     ok       1 s  failing: 0
+2p.com           keys         ok       3 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+2p.com           perft        ok     281 s  perft d4 (verified to d2), 7 positions: 0 failing  [280 s]
+2p.com           promotion    ok       2 s  129 keys, 0 failing
+2p.com           random       ok       7 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+2p.com           targeted     ok       1 s  failing: 0
+2p50.bin         keys         ok       5 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+2p50.bin         perft        ok     250 s  perft d4 (verified to d2), 7 positions: 0 failing  [250 s]
+2p50.bin         promotion    ok       3 s  129 keys, 0 failing
+2p50.bin         random       ok      10 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+2p50.bin         random/quiet ok      14 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+2p50.bin         targeted     ok       3 s  failing: 0
+2p50.com         keys         ok       3 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+2p50.com         perft        ok     257 s  perft d4 (verified to d2), 7 positions: 0 failing  [257 s]
+2p50.com         promotion    ok       2 s  129 keys, 0 failing
+2p50.com         random       ok       7 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+2p50.com         random/quiet ok      11 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+2p50.com         targeted     ok       2 s  failing: 0
+2pflip.bin       keys         ok       4 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+2pflip.bin       perft        ok     267 s  perft d4 (verified to d2), 7 positions: 0 failing  [267 s]
+2pflip.bin       promotion    ok       3 s  129 keys, 0 failing
+2pflip.bin       random       ok      10 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+2pflip.bin       targeted     ok       1 s  failing: 0
+2pflip.com       keys         ok       3 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+2pflip.com       perft        ok     278 s  perft d4 (verified to d2), 7 positions: 0 failing  [278 s]
+2pflip.com       promotion    ok       2 s  129 keys, 0 failing
+2pflip.com       random       ok       7 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+2pflip.com       targeted     ok       1 s  failing: 0
+2plight.bin      keys         ok       4 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+2plight.bin      perft        ok     259 s  perft d4 (verified to d2), 7 positions: 0 failing  [259 s]
+2plight.bin      promotion    ok       3 s  129 keys, 0 failing
+2plight.bin      random       ok       9 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+2plight.bin      targeted     ok       1 s  failing: 0
+2plight.com      keys         ok       3 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+2plight.com      perft        ok     265 s  perft d4 (verified to d2), 7 positions: 0 failing  [265 s]
+2plight.com      promotion    ok       2 s  129 keys, 0 failing
+2plight.com      random       ok       9 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+2plight.com      targeted     ok       1 s  failing: 0
+2plightr.bin     keys         ok       4 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+2plightr.bin     perft        ok     263 s  perft d4 (verified to d2), 7 positions: 0 failing  [263 s]
+2plightr.bin     promotion    ok       2 s  129 keys, 0 failing
+2plightr.bin     random       ok       8 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+2plightr.bin     targeted     ok       1 s  failing: 0
+2plightr.com     keys         ok       4 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+2plightr.com     perft        ok     276 s  perft d4 (verified to d2), 7 positions: 0 failing  [275 s]
+2plightr.com     promotion    ok       1 s  129 keys, 0 failing
+2plightr.com     random       ok       7 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+2plightr.com     targeted     ok       0 s  failing: 0
+cpu2.bin         keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=179, rejected=112, stray=648, accidental=24
+cpu2.bin         perft        ok     280 s  perft d4 (verified to d2), 7 positions: 0 failing  [279 s]
+cpu2.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu2.bin         random       ok       8 s  30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move
+cpu2.bin         random/mate  ok       7 s  20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move
+cpu2.com         keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=179, rejected=112, stray=648, accidental=24
+cpu2.com         perft        ok     281 s  perft d4 (verified to d2), 7 positions: 0 failing  [281 s]
+cpu2.com         promotion    ok       0 s  10 keys, 0 failing
+cpu2.com         random       ok       9 s  30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move
+cpu2.com         random/mate  ok       7 s  20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move
+cpu2or.bin       keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=189, rejected=113, stray=721, accidental=28
+cpu2or.bin       perft        ok     269 s  perft d4 (verified to d2), 7 positions: 0 failing  [269 s]
+cpu2or.bin       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.bin       random       ok       8 s  30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move
+cpu2or.bin       random/mate  ok       8 s  20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move
+cpu2or.com       keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=189, rejected=113, stray=721, accidental=28
+cpu2or.com       perft        ok     284 s  perft d4 (verified to d2), 7 positions: 0 failing  [284 s]
+cpu2or.com       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.com       random       ok       9 s  30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move
+cpu2or.com       random/mate  ok       7 s  20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move
+cpu3.bin         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu3.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu3.bin         random       ok      18 s  6 games, 0 failing; bot moves=242, bot captures=68, bot picked a top-2ply-material move 13
+cpu3.com         perft        ok       9 s  perft d3 (verified to d2), 7 positions: 0 failing  [9 s]
+cpu3.com         promotion    ok       0 s  10 keys, 0 failing
+cpu3.com         random       ok      19 s  6 games, 0 failing; bot moves=242, bot captures=68, bot picked a top-2ply-material move 13
+cpu3or.bin       perft        ok      10 s  perft d3 (verified to d2), 7 positions: 0 failing  [10 s]
+cpu3or.bin       promotion    ok       0 s  10 keys, 0 failing
+cpu3or.bin       random       ok      23 s  6 games, 0 failing; bot moves=220, bot captures=69, bot picked a top-2ply-material move 14
+cpu3or.com       perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu3or.com       promotion    ok       0 s  10 keys, 0 failing
+cpu3or.com       random       ok      24 s  6 games, 0 failing; bot moves=220, bot captures=69, bot picked a top-2ply-material move 14
+cpu4.com         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu4.com         random       ok     179 s  4 games, 0 failing; bot moves=162, bot captures=56, bot picked a top-2ply-material move 99
+cpu4or.com       perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu4or.com       random       ok     104 s  4 games, 0 failing; bot moves=84, bot captures=34, bot picked a top-2ply-material move 51/
+fullchess-cpu.bin keys         ok       2 s  12 games, 0 failing; recovery 20/20 ok; played=166, rejected=103, stray=550, accidental=25
+fullchess-cpu.bin perft        ok     406 s  perft d4 (verified to d2), 7 positions: 0 failing  [406 s]
+fullchess-cpu.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.bin random       ok       8 s  30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move
+fullchess-cpu.bin random/mate  ok      37 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+fullchess-cpu.com keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=166, rejected=103, stray=550, accidental=25
+fullchess-cpu.com perft        ok     406 s  perft d4 (verified to d2), 7 positions: 0 failing  [406 s]
+fullchess-cpu.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.com random       ok       8 s  30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move
+fullchess-cpu.com random/mate  ok      39 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+fullchess.bin    keys         ok       4 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+fullchess.bin    perft        ok     510 s  perft d4 (verified to d2), 7 positions: 0 failing  [510 s]
+fullchess.bin    promotion    ok       3 s  129 keys, 0 failing
+fullchess.bin    random       ok      10 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fullchess.bin    random/quiet ok      15 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+fullchess.bin    targeted     ok       3 s  failing: 0
+fullchess.com    keys         ok       3 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+fullchess.com    perft        ok     510 s  perft d4 (verified to d2), 7 positions: 0 failing  [509 s]
+fullchess.com    promotion    ok       2 s  129 keys, 0 failing
+fullchess.com    random       ok       7 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fullchess.com    random/quiet ok      11 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+fullchess.com    targeted     ok       2 s  failing: 0
+
+# Part 3: the vs-computer source moved to the two-player piece selection, display and key code
+# (2 December 2026, afternoon; fullchess-cpu 475 B). Only the computer versions changed.
+#
+# 3a. The computer lines of test.sh: identical to Part 1, line for line (same moves in every game).
+fullchess-cpu.bin              30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move 1467/1712, mates=0, stalemates=1, bot-spun=0
+fullchess-cpu.bin (mate-seeking) 20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 862/977, mates=5, stalemates=0, bot-spun=5
+fullchess-cpu.bin bot promotion 10 keys, 0 failing
+cpu2.bin                       30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move 1579/1620, mates=5, stalemates=1, bot-spun=0
+cpu2.bin (mate-seeking)        20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move 1255/1277, mates=3, stalemates=1, bot-spun=0
+cpu2or.bin                     30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move 1387/1462, mates=2, stalemates=2, bot-spun=0
+cpu2or.bin (mate-seeking)      20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move 1230/1275, mates=0, stalemates=2, bot-spun=0
+cpu3or.bin                     6 games, 0 failing; bot moves=181, bot captures=62, bot picked a top-2ply-material move 127/181, mates=6, stalemates=0, bot-spun=0
+cpu3or.bin bot promotion       10 keys, 0 failing
+cpu3.bin                       6 games, 0 failing; bot moves=220, bot captures=77, bot picked a top-2ply-material move 151/220, mates=4, stalemates=0, bot-spun=0
+fcvscpu.com                    30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move 1467/1712, mates=0, stalemates=1, bot-spun=0
+fcvscpu.com (mate-seeking)     20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 862/977, mates=5, stalemates=0, bot-spun=5
+fcvscpu.com bot promotion      10 keys, 0 failing
+cpu2.com                       30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move 1579/1620, mates=5, stalemates=1, bot-spun=0
+cpu2.com (mate-seeking)        20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move 1255/1277, mates=3, stalemates=1, bot-spun=0
+cpu2or.com                     30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move 1387/1462, mates=2, stalemates=2, bot-spun=0
+cpu2or.com (mate-seeking)      20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move 1230/1275, mates=0, stalemates=2, bot-spun=0
+cpu3or.com                     6 games, 0 failing; bot moves=181, bot captures=62, bot picked a top-2ply-material move 127/181, mates=6, stalemates=0, bot-spun=0
+cpu3or.com bot promotion       10 keys, 0 failing
+cpu3.com                       6 games, 0 failing; bot moves=220, bot captures=77, bot picked a top-2ply-material move 151/220, mates=4, stalemates=0, bot-spun=0
+cpu4.com                       4 games, 0 failing; bot moves=100, bot captures=44, bot picked a top-2ply-material move 63/100, mates=4, stalemates=0, bot-spun=0
+cpu4or.com                     4 games, 0 failing; bot moves=119, bot captures=45, bot picked a top-2ply-material move 91/119, mates=1, stalemates=2, bot-spun=0
+#
+# 3b. Same-seed games against the old and the new builds (botfuzz games, both builds driven with
+# the same random White): the computer answered every move identically.
+cpu2.com: 10 games, 1440 plies, 0 different
+cpu2.bin: 8 games, 1060 plies, 0 different
+cpu2or.com: 10 games, 1160 plies, 0 different
+cpu2or.bin: 8 games, 800 plies, 0 different
+cpu3.bin: 3 games, 182 plies, 0 different
+cpu3or.com: 3 games, 146 plies, 0 different
+cpu4or.com: 2 games, 240 plies, 0 different
+fullchess-cpu.com: 12 games, 1350 plies, 0 different
+fullchess-cpu.bin: 12 games, 1654 plies, 0 different
+#
+# 3c. python3 tools/check.py full --only fullchess-cpu,cpu2,cpu2or,cpu3,cpu3or,cpu4,cpu4or: 46 of 46 passed.
+# Every line equals Part 2 except four keyboard-abuse lines (keys): the square is now computed from
+# the whole key (aad 0xF0), so stray keys form other squares; every attempt was still handled correctly.
+cpu2.bin         keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=179, rejected=112, stray=648, accidental=24
+cpu2.bin         perft        ok     264 s  perft d4 (verified to d2), 7 positions: 0 failing  [263 s]
+cpu2.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu2.bin         random       ok       8 s  30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move
+cpu2.bin         random/mate  ok       7 s  20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move
+cpu2.com         keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=185, rejected=109, stray=638, accidental=29
+cpu2.com         perft        ok     265 s  perft d4 (verified to d2), 7 positions: 0 failing  [265 s]
+cpu2.com         promotion    ok       0 s  10 keys, 0 failing
+cpu2.com         random       ok       9 s  30 games, 0 failing; bot moves=1620, bot captures=374, bot picked a top-2ply-material move
+cpu2.com         random/mate  ok       7 s  20 games, 0 failing; bot moves=1277, bot captures=243, bot picked a top-2ply-material move
+cpu2or.bin       keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=163, rejected=103, stray=651, accidental=25
+cpu2or.bin       perft        ok     259 s  perft d4 (verified to d2), 7 positions: 0 failing  [259 s]
+cpu2or.bin       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.bin       random       ok       8 s  30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move
+cpu2or.bin       random/mate  ok       7 s  20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move
+cpu2or.com       keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=164, rejected=103, stray=651, accidental=26
+cpu2or.com       perft        ok     266 s  perft d4 (verified to d2), 7 positions: 0 failing  [265 s]
+cpu2or.com       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.com       random       ok       8 s  30 games, 0 failing; bot moves=1462, bot captures=357, bot picked a top-2ply-material move
+cpu2or.com       random/mate  ok       7 s  20 games, 0 failing; bot moves=1275, bot captures=279, bot picked a top-2ply-material move
+cpu3.bin         perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu3.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu3.bin         random       ok      18 s  6 games, 0 failing; bot moves=242, bot captures=68, bot picked a top-2ply-material move 13
+cpu3.com         perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu3.com         promotion    ok       0 s  10 keys, 0 failing
+cpu3.com         random       ok      18 s  6 games, 0 failing; bot moves=242, bot captures=68, bot picked a top-2ply-material move 13
+cpu3or.bin       perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu3or.bin       promotion    ok       0 s  10 keys, 0 failing
+cpu3or.bin       random       ok      21 s  6 games, 0 failing; bot moves=220, bot captures=69, bot picked a top-2ply-material move 14
+cpu3or.com       perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu3or.com       promotion    ok       0 s  10 keys, 0 failing
+cpu3or.com       random       ok      20 s  6 games, 0 failing; bot moves=220, bot captures=69, bot picked a top-2ply-material move 14
+cpu4.com         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu4.com         random       ok     167 s  4 games, 0 failing; bot moves=162, bot captures=56, bot picked a top-2ply-material move 99
+cpu4or.com       perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu4or.com       random       ok      95 s  4 games, 0 failing; bot moves=84, bot captures=34, bot picked a top-2ply-material move 51/
+fullchess-cpu.bin keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=166, rejected=103, stray=550, accidental=25
+fullchess-cpu.bin perft        ok     335 s  perft d4 (verified to d2), 7 positions: 0 failing  [335 s]
+fullchess-cpu.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.bin random       ok       7 s  30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move
+fullchess-cpu.bin random/mate  ok      35 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+fullchess-cpu.com keys         ok       3 s  12 games, 0 failing; recovery 20/20 ok; played=165, rejected=103, stray=547, accidental=24
+fullchess-cpu.com perft        ok     340 s  perft d4 (verified to d2), 7 positions: 0 failing  [340 s]
+fullchess-cpu.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.com random       ok       7 s  30 games, 0 failing; bot moves=1712, bot captures=381, bot picked a top-2ply-material move
+fullchess-cpu.com random/mate  ok      38 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+46 of 46 tests passed  [1175 s]
+
+# Part 4: the version set of 2 December 2026, evening (8 two-player versions, computer values 1/2/3/4/5
+# and 1/3/3/5/9; see docs/DEVLOG.tr.md). python3 tools/check.py quick over every version: 115 of 115 passed.
+# The 3-ply computers get only perft in quick mode; the main 3-ply version was also played separately:
+fullchess-cpu3.bin (boot, hostile registers): 4 games, 0 failing; bot moves=162, bot captures=40, bot picked a top-2ply-material move 88/162, mates=4, stalemates=0, bot-spun=0
+fullchess-cpu3.bin bot promotion: 10 keys, 0 failing
+2p001.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p001.bin        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p001.bin        promotion    ok       3 s  129 keys, 0 failing
+2p001.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p001.bin        targeted     ok       1 s  failing: 0
+2p001.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p001.com        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p001.com        promotion    ok       2 s  129 keys, 0 failing
+2p001.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p001.com        targeted     ok       1 s  failing: 0
+2p010.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p010.bin        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p010.bin        promotion    ok       2 s  129 keys, 0 failing
+2p010.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p010.bin        targeted     ok       1 s  failing: 0
+2p010.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p010.com        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p010.com        promotion    ok       2 s  129 keys, 0 failing
+2p010.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p010.com        targeted     ok       1 s  failing: 0
+2p011.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p011.bin        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p011.bin        promotion    ok       4 s  129 keys, 0 failing
+2p011.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p011.bin        targeted     ok       1 s  failing: 0
+2p011.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p011.com        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p011.com        promotion    ok       2 s  129 keys, 0 failing
+2p011.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p011.com        targeted     ok       1 s  failing: 0
+2p100.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p100.bin        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p100.bin        promotion    ok       2 s  129 keys, 0 failing
+2p100.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p100.bin        targeted     ok       2 s  failing: 0
+2p100.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p100.com        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p100.com        promotion    ok       2 s  129 keys, 0 failing
+2p100.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p100.com        targeted     ok       2 s  failing: 0
+2p101.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p101.bin        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p101.bin        promotion    ok       3 s  129 keys, 0 failing
+2p101.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p101.bin        targeted     ok       3 s  failing: 0
+2p101.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p101.com        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p101.com        promotion    ok       2 s  129 keys, 0 failing
+2p101.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p101.com        targeted     ok       2 s  failing: 0
+2p110.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p110.bin        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p110.bin        promotion    ok       2 s  129 keys, 0 failing
+2p110.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p110.bin        targeted     ok       2 s  failing: 0
+2p110.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p110.com        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p110.com        promotion    ok       2 s  129 keys, 0 failing
+2p110.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p110.com        targeted     ok       2 s  failing: 0
+cpu1.bin         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+cpu1.bin         perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu1.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu1.bin         random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+cpu1.com         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+cpu1.com         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu1.com         promotion    ok       0 s  10 keys, 0 failing
+cpu1.com         random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+cpu2.bin         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2.bin         perft        ok       9 s  perft d3 (verified to d2), 7 positions: 0 failing  [9 s]
+cpu2.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu2.bin         random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu2.com         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2.com         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu2.com         promotion    ok       0 s  10 keys, 0 failing
+cpu2.com         random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu2or.bin       keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2or.bin       perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu2or.bin       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.bin       random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu2or.com       keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2or.com       perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu2or.com       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.com       random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu3.com         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess-cpu.bin keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-cpu.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.bin random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu.com keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu.com perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-cpu.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.com random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu3.bin perft        ok       9 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess-cpu3.com perft        ok       9 s  perft d3 (verified to d2), 7 positions: 0 failing  [9 s]
+fullchess-light.bin keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess-light.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light.bin promotion    ok       2 s  129 keys, 0 failing
+fullchess-light.bin random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light.bin targeted     ok       1 s  failing: 0
+fullchess-light.com keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess-light.com perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light.com promotion    ok       2 s  129 keys, 0 failing
+fullchess-light.com random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light.com targeted     ok       1 s  failing: 0
+fullchess.bin    keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess.bin    perft        ok       9 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess.bin    promotion    ok       3 s  129 keys, 0 failing
+fullchess.bin    random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess.bin    targeted     ok       3 s  failing: 0
+fullchess.com    keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess.com    perft        ok       9 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess.com    promotion    ok       2 s  129 keys, 0 failing
+fullchess.com    random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess.com    targeted     ok       2 s  failing: 0
+115 of 115 tests passed  [161 s]
+
+# Part 5: the round of 2 December 2026, night (exact 3-ply computer fits; Atomchess code out of the
+# computer versions; every version smaller). Two-player and computer sources changed.
+# 5a. python3 tools/check.py quick: 116 of 116 passed (the set still had cpu2or).
+2p001.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p001.bin        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p001.bin        promotion    ok       3 s  129 keys, 0 failing
+2p001.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p001.bin        targeted     ok       1 s  failing: 0
+2p001.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p001.com        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p001.com        promotion    ok       2 s  129 keys, 0 failing
+2p001.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p001.com        targeted     ok       1 s  failing: 0
+2p010.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p010.bin        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p010.bin        promotion    ok       2 s  129 keys, 0 failing
+2p010.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p010.bin        targeted     ok       1 s  failing: 0
+2p010.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p010.com        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p010.com        promotion    ok       2 s  129 keys, 0 failing
+2p010.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p010.com        targeted     ok       1 s  failing: 0
+2p011.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p011.bin        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p011.bin        promotion    ok       3 s  129 keys, 0 failing
+2p011.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p011.bin        targeted     ok       1 s  failing: 0
+2p011.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p011.com        perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+2p011.com        promotion    ok       2 s  129 keys, 0 failing
+2p011.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p011.com        targeted     ok       1 s  failing: 0
+2p100.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p100.bin        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p100.bin        promotion    ok       2 s  129 keys, 0 failing
+2p100.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p100.bin        targeted     ok       2 s  failing: 0
+2p100.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p100.com        perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+2p100.com        promotion    ok       2 s  129 keys, 0 failing
+2p100.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p100.com        targeted     ok       2 s  failing: 0
+2p101.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p101.bin        perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [13 s]
+2p101.bin        promotion    ok       3 s  129 keys, 0 failing
+2p101.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p101.bin        targeted     ok       3 s  failing: 0
+2p101.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p101.com        perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [13 s]
+2p101.com        promotion    ok       2 s  129 keys, 0 failing
+2p101.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p101.com        targeted     ok       2 s  failing: 0
+2p110.bin        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+2p110.bin        perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [13 s]
+2p110.bin        promotion    ok       2 s  129 keys, 0 failing
+2p110.bin        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p110.bin        targeted     ok       2 s  failing: 0
+2p110.com        keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+2p110.com        perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [13 s]
+2p110.com        promotion    ok       2 s  129 keys, 0 failing
+2p110.com        random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+2p110.com        targeted     ok       2 s  failing: 0
+cpu1.bin         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+cpu1.bin         perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu1.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu1.bin         random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+cpu1.com         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+cpu1.com         perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu1.com         promotion    ok       0 s  10 keys, 0 failing
+cpu1.com         random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+cpu2.bin         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2.bin         perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+cpu2.bin         promotion    ok       0 s  10 keys, 0 failing
+cpu2.bin         random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu2.com         keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2.com         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu2.com         promotion    ok       0 s  10 keys, 0 failing
+cpu2.com         random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu2or.bin       keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2or.bin       perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu2or.bin       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.bin       random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu2or.com       keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+cpu2or.com       perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu2or.com       promotion    ok       0 s  10 keys, 0 failing
+cpu2or.com       random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+cpu3.bin         perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+cpu3.com         perft        ok       9 s  perft d3 (verified to d2), 7 positions: 0 failing  [9 s]
+fullchess-cpu.bin keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu.bin perft        ok      11 s  perft d3 (verified to d2), 7 positions: 0 failing  [11 s]
+fullchess-cpu.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.bin random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu.com keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu.com perft        ok      11 s  perft d3 (verified to d2), 7 positions: 0 failing  [11 s]
+fullchess-cpu.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.com random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu3.bin perft        ok      12 s  perft d3 (verified to d2), 7 positions: 0 failing  [12 s]
+fullchess-cpu3.com perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [12 s]
+fullchess-light.bin keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess-light.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light.bin promotion    ok       2 s  129 keys, 0 failing
+fullchess-light.bin random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light.bin targeted     ok       1 s  failing: 0
+fullchess-light.com keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess-light.com perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light.com promotion    ok       2 s  129 keys, 0 failing
+fullchess-light.com random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light.com targeted     ok       1 s  failing: 0
+fullchess.bin    keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess.bin    perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess.bin    promotion    ok       3 s  129 keys, 0 failing
+fullchess.bin    random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess.bin    targeted     ok       3 s  failing: 0
+fullchess.com    keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess.com    perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess.com    promotion    ok       2 s  129 keys, 0 failing
+fullchess.com    random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess.com    targeted     ok       2 s  failing: 0
+116 of 116 tests passed  [180 s]
+#
+# 5b. Same-seed games against the builds of the previous package: the computer answered every move
+# identically (old -> new).
+fcvscpu.com: 10 games, 1280 plies, 0 different
+fullchess-cpu.bin: 6 games, 680 plies, 0 different
+cpu1.com: 8 games, 860 plies, 0 different
+cpu2.bin: 6 games, 626 plies, 0 different
+cpu2or.com: 6 games, 900 plies, 0 different
+fullchess-cpu3.bin: 2 games, 118 plies, 0 different
+cpu3.com: 2 games, 132 plies, 0 different
+#
+# 5c. perft to depth 4 (child positions verified against python-chess to depth 2):
+fullchess.bin (boot): perft d4 (verified to d2), 7 positions: 0 failing  [271 s]
+fullchess-cpu.bin (boot): perft d4 (verified to d2), 7 positions: 0 failing  [268 s]
+#
+# 5d. Strength: the same White (2-ply material search, 4 random opening plies, 10 games of 80 plies)
+# against the exact and the OR 3-ply computer (material = White - Black at the end):
+game 0: limit, material white-black -1, plies 80
+game 1: limit, material white-black -8, plies 80
+game 2: limit, material white-black -30, plies 80
+game 3: limit, material white-black -2, plies 80
+game 4: limit, material white-black -7, plies 80
+game 5: limit, material white-black -30, plies 80
+game 6: limit, material white-black -5, plies 80
+game 7: limit, material white-black -4, plies 80
+game 8: white mates, material white-black -13, plies 47
+game 9: limit, material white-black -4, plies 80
+cpu3.com: {'limit': 9, 'white mates': 1}; mean material (white-black) -10.40
+game 0: limit, material white-black -1, plies 80
+game 1: limit, material white-black -29, plies 80
+game 2: bot mates, material white-black -19, plies 76
+game 3: limit, material white-black -4, plies 80
+game 4: limit, material white-black -7, plies 80
+game 5: limit, material white-black -28, plies 80
+game 6: limit, material white-black -12, plies 80
+game 7: white mates, material white-black +4, plies 51
+game 8: limit, material white-black -31, plies 80
+game 9: limit, material white-black -4, plies 80
+fcvscpu3.com: {'limit': 8, 'bot mates': 1, 'white mates': 1}; mean material (white-black) -13.10
+
+# Part 6: the final set of eight versions in the top folder (2 December 2026, night). Same code as
+# Part 5 (byte for byte; new names, -DOR2 builds dropped). python3 tools/check.py quick:
+fullchess-cpu.bin keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-cpu.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.bin random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu.com keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu.com perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-cpu.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.com random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu1.bin keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu1.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-cpu1.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu1.bin random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu1.com keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=39, rejected=21, stray=143, accidental=4, pr
+fullchess-cpu1.com perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess-cpu1.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu1.com random       ok       1 s  3 games, 0 failing; bot moves=260, bot captures=42, bot picked a top-2ply-material move 23
+fullchess-cpu2.bin keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+fullchess-cpu2.bin perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess-cpu2.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu2.bin random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+fullchess-cpu2.com keys         ok       1 s  3 games, 0 failing; recovery 20/20 ok; played=32, rejected=17, stray=101, accidental=5, pr
+fullchess-cpu2.com perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess-cpu2.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu2.com random       ok       1 s  3 games, 0 failing; bot moves=180, bot captures=45, bot picked a top-2ply-material move 17
+fullchess-cpu3.bin perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess-cpu3.com perft        ok       8 s  perft d3 (verified to d2), 7 positions: 0 failing  [8 s]
+fullchess-light.bin keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess-light.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light.bin promotion    ok       2 s  129 keys, 0 failing
+fullchess-light.bin random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light.bin targeted     ok       1 s  failing: 0
+fullchess-light.com keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess-light.com perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light.com promotion    ok       2 s  129 keys, 0 failing
+fullchess-light.com random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light.com targeted     ok       1 s  failing: 0
+fullchess-light50.bin keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess-light50.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light50.bin promotion    ok       3 s  129 keys, 0 failing
+fullchess-light50.bin random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light50.bin targeted     ok       2 s  failing: 0
+fullchess-light50.com keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess-light50.com perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-light50.com promotion    ok       2 s  129 keys, 0 failing
+fullchess-light50.com random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-light50.com targeted     ok       2 s  failing: 0
+fullchess-no50.bin keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess-no50.bin perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-no50.bin promotion    ok       3 s  129 keys, 0 failing
+fullchess-no50.bin random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-no50.bin targeted     ok       1 s  failing: 0
+fullchess-no50.com keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess-no50.com perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess-no50.com promotion    ok       2 s  129 keys, 0 failing
+fullchess-no50.com random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess-no50.com targeted     ok       1 s  failing: 0
+fullchess.bin    keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=79, rejected=57, stray=223, accidental=13, p
+fullchess.bin    perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess.bin    promotion    ok       3 s  129 keys, 0 failing
+fullchess.bin    random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess.bin    targeted     ok       3 s  failing: 0
+fullchess.com    keys         ok       1 s  4 games, 0 failing; recovery 20/20 ok; played=94, rejected=66, stray=286, accidental=15, p
+fullchess.com    perft        ok       7 s  perft d3 (verified to d2), 7 positions: 0 failing  [7 s]
+fullchess.com    promotion    ok       2 s  129 keys, 0 failing
+fullchess.com    random       ok       1 s  4 games, 0 failing; moves=283, illegal=179, mate=0, stale=0, castle=0, ep=0, promo=3
+fullchess.com    targeted     ok       2 s  failing: 0
+66 of 66 tests passed  [90 s]
+# The 3-ply computer as a boot sector (hostile registers):
+fullchess-cpu3.bin random       4 games, 0 failing; bot moves=174, bot captures=51, bot picked a top-2ply-material move 144/174, mates=1, stalemates=2, bot-spun=0
+fullchess-cpu3.bin promotion    10 keys, 0 failing
+
+# Part 7: fix of 3 December 2026 in the 2- and 3-ply computers (fullchess-cpu2 490 B, fullchess-cpu3 510 B).
+# Bug: a legal move of the human could be refused once (accepted when typed again) when the new 5th key
+# (promotion piece) made a promotion score higher than in the first scan; see docs/DEVLOG.tr.md.
+# Only the computer versions with 2+ plies changed; fullchess-cpu, fullchess-cpu1 and every two-player
+# version are byte-identical.
+#
+# 7a. bash test.sh on the old and the new build: all 52 lines identical (same games, same moves).
+# 7b. python3 tools/check.py (quick, every version): 66 of 66 passed.
+# 7c. python3 tools/check.py full --only fullchess-cpu2,fullchess-cpu3: 16 of 16 passed.
+fullchess-cpu2.bin keys         ok       4 s  12 games, 0 failing; recovery 20/20 ok; played=179, rejected=112, stray=648, accidental=24
+fullchess-cpu2.bin perft        ok     474 s  perft d4 (verified to d2), 7 positions: 0 failing  [474 s]
+fullchess-cpu2.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu2.bin random       ok      14 s  30 games, 0 failing; bot moves=1820, bot captures=385, bot picked a top-2ply-material move
+fullchess-cpu2.bin random/mate  ok      10 s  20 games, 0 failing; bot moves=1354, bot captures=291, bot picked a top-2ply-material move
+fullchess-cpu2.com keys         ok       4 s  12 games, 0 failing; recovery 20/20 ok; played=175, rejected=100, stray=619, accidental=30
+fullchess-cpu2.com perft        ok     484 s  perft d4 (verified to d2), 7 positions: 0 failing  [484 s]
+fullchess-cpu2.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu2.com random       ok      13 s  30 games, 0 failing; bot moves=1820, bot captures=385, bot picked a top-2ply-material move
+fullchess-cpu2.com random/mate  ok      10 s  20 games, 0 failing; bot moves=1354, bot captures=291, bot picked a top-2ply-material move
+fullchess-cpu3.bin perft        ok      11 s  perft d3 (verified to d2), 7 positions: 0 failing  [11 s]
+fullchess-cpu3.bin promotion    ok       1 s  10 keys, 0 failing
+fullchess-cpu3.bin random       ok      22 s  6 games, 0 failing; bot moves=188, bot captures=60, bot picked a top-2ply-material move 13
+fullchess-cpu3.com perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [13 s]
+fullchess-cpu3.com promotion    ok       1 s  10 keys, 0 failing
+fullchess-cpu3.com random       ok      23 s  6 games, 0 failing; bot moves=188, bot captures=60, bot picked a top-2ply-material move 13
+# 7d. New edge-case end-to-end test (not in tools/ yet): loads a position into the main loop, types every
+# attempt as 5 keys and compares the whole state with python-chess after each one. Before the fix it found
+# 44 failures in fullchess-cpu2 and 4 in fullchess-cpu3, all of this kind; after it 0 (cpu2: 22,353 attempts,
+# 7,570 computer moves; cpu3: 5,398 attempts, 2,031 computer moves). Random positions with a promotion,
+# 5th key N/R/B: legal moves refused at the first try 10 % (cpu2) and 7.3 % (cpu3) before, 0 % after
+# (also 0 % for the unbuilt 4-ply version, which had the bug too). Old and new builds driven with the same
+# White and the same 5th key in every move: the computer answered identically in 92 of 92 games
+# (7,027 half-moves).
+
+# Part 8: the four versions and the size round of 3 December 2026 (fullchess-light 437 B, fullchess 484 B,
+# fullchess-cpu 464 B, fullchess-cpu3 509 B; see docs/DEVLOG.tr.md). Only these four are built now.
+#
+# 8a. bash test.sh (four versions): all 24 lines identical to the run before the size round (Part 7, same
+# seeds): the smaller code plays the same moves in every one of its games. Every line: 0 failing.
+# 8b. python3 tools/check.py full: 38 of 38 passed (1710 s on 2 cores).
+fullchess-cpu.bin keys         ok       5 s  12 games, 0 failing; recovery 20/20 ok; played=169, rejected=114, stray=585, accidental=22
+fullchess-cpu.bin perft        ok     449 s  perft d4 (verified to d2), 7 positions: 0 failing  [449 s]
+fullchess-cpu.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.bin random       ok      12 s  30 games, 0 failing; bot moves=1921, bot captures=395, bot picked a top-2ply-material move
+fullchess-cpu.bin random/mate  ok      70 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+fullchess-cpu.com keys         ok       4 s  12 games, 0 failing; recovery 20/20 ok; played=169, rejected=113, stray=588, accidental=23
+fullchess-cpu.com perft        ok     466 s  perft d4 (verified to d2), 7 positions: 0 failing  [466 s]
+fullchess-cpu.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.com random       ok      13 s  30 games, 0 failing; bot moves=1921, bot captures=395, bot picked a top-2ply-material move
+fullchess-cpu.com random/mate  ok      70 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+fullchess-cpu3.bin perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [13 s]
+fullchess-cpu3.bin promotion    ok       1 s  10 keys, 0 failing
+fullchess-cpu3.bin random       ok      24 s  6 games, 0 failing; bot moves=188, bot captures=60, bot picked a top-2ply-material move 13
+fullchess-cpu3.com perft        ok      13 s  perft d3 (verified to d2), 7 positions: 0 failing  [13 s]
+fullchess-cpu3.com promotion    ok       1 s  10 keys, 0 failing
+fullchess-cpu3.com random       ok      25 s  6 games, 0 failing; bot moves=188, bot captures=60, bot picked a top-2ply-material move 13
+fullchess-light.bin keys         ok       6 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+fullchess-light.bin perft        ok     592 s  perft d4 (verified to d2), 7 positions: 0 failing  [592 s]
+fullchess-light.bin promotion    ok       4 s  129 keys, 0 failing
+fullchess-light.bin random       ok      14 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+fullchess-light.bin targeted     ok       1 s  failing: 0
+fullchess-light.com keys         ok       5 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+fullchess-light.com perft        ok     604 s  perft d4 (verified to d2), 7 positions: 0 failing  [603 s]
+fullchess-light.com promotion    ok       3 s  129 keys, 0 failing
+fullchess-light.com random       ok      14 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+fullchess-light.com targeted     ok       1 s  failing: 0
+fullchess.bin    keys         ok       7 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+fullchess.bin    perft        ok     436 s  perft d4 (verified to d2), 7 positions: 0 failing  [436 s]
+fullchess.bin    promotion    ok       5 s  129 keys, 0 failing
+fullchess.bin    random       ok      16 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fullchess.bin    random/quiet ok      23 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+fullchess.bin    targeted     ok       4 s  failing: 0
+fullchess.com    keys         ok       5 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+fullchess.com    perft        ok     456 s  perft d4 (verified to d2), 7 positions: 0 failing  [456 s]
+fullchess.com    promotion    ok       4 s  129 keys, 0 failing
+fullchess.com    random       ok      13 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fullchess.com    random/quiet ok      17 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+fullchess.com    targeted     ok       3 s  failing: 0
+# 8c. Edge-case tests (tools/edge/, new): e2e.py on the 61 tricky positions, the 6 scripted sequences and
+# random games from them, boot sector and DOS: fullchess 32,903 attempts (360 game ends with # or =),
+# fullchess-light 31,649, fullchess-cpu 25,401 (8,898 computer moves), fullchess-cpu3 5,062 (1,862 computer
+# moves): 0 failing. edgeperft.py depth 3 on the 61 positions, every child position compared: 479,839 leaves
+# per version, 0 failing. fifty_real.py (fullchess, boot and DOS): 100 quiet plies from the start position
+# give '=', a mate on the 100th ply gives '#', the game goes on after 99 plies: 0 failing. promo_random.py
+# (fullchess-cpu3): 102 attempts with the 5th key N/R/B in positions with a promotion, 0 legal moves refused.
+
+# Part 9: the second size round of 3 December 2026 (fullchess-light 434 B, fullchess 481 B, fullchess-cpu
+# 456 B, fullchess-cpu3 502 B; see docs/DEVLOG.tr.md). Equivalence with Part 8, test by test:
+#
+# 9a. bash test.sh (four versions): all 24 lines identical to Part 8 (same seeds, same games, same moves).
+# 9b. python3 tools/check.py full: 38 of 38 passed (1516 s on 2 cores); every result line has the same counts
+# as in Part 8 (keys, random games, computer games, promotion keys, perft to depth 4 / 3):
+fullchess-cpu.bin keys         ok       4 s  12 games, 0 failing; recovery 20/20 ok; played=169, rejected=114, stray=585, accidental=22
+fullchess-cpu.bin perft        ok     383 s  perft d4 (verified to d2), 7 positions: 0 failing  [382 s]
+fullchess-cpu.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.bin random       ok      11 s  30 games, 0 failing; bot moves=1921, bot captures=395, bot picked a top-2ply-material move
+fullchess-cpu.bin random/mate  ok      60 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+fullchess-cpu.com keys         ok       4 s  12 games, 0 failing; recovery 20/20 ok; played=169, rejected=113, stray=588, accidental=23
+fullchess-cpu.com perft        ok     394 s  perft d4 (verified to d2), 7 positions: 0 failing  [394 s]
+fullchess-cpu.com promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu.com random       ok      11 s  30 games, 0 failing; bot moves=1921, bot captures=395, bot picked a top-2ply-material move
+fullchess-cpu.com random/mate  ok      62 s  20 games, 0 failing; bot moves=977, bot captures=223, bot picked a top-2ply-material move 
+fullchess-cpu3.bin perft        ok      10 s  perft d3 (verified to d2), 7 positions: 0 failing  [10 s]
+fullchess-cpu3.bin promotion    ok       0 s  10 keys, 0 failing
+fullchess-cpu3.bin random       ok      21 s  6 games, 0 failing; bot moves=188, bot captures=60, bot picked a top-2ply-material move 13
+fullchess-cpu3.com perft        ok      11 s  perft d3 (verified to d2), 7 positions: 0 failing  [11 s]
+fullchess-cpu3.com promotion    ok       1 s  10 keys, 0 failing
+fullchess-cpu3.com random       ok      21 s  6 games, 0 failing; bot moves=188, bot captures=60, bot picked a top-2ply-material move 13
+fullchess-light.bin keys         ok       5 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+fullchess-light.bin perft        ok     555 s  perft d4 (verified to d2), 7 positions: 0 failing  [554 s]
+fullchess-light.bin promotion    ok       3 s  129 keys, 0 failing
+fullchess-light.bin random       ok      14 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+fullchess-light.bin targeted     ok       1 s  failing: 0
+fullchess-light.com keys         ok       5 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+fullchess-light.com perft        ok     548 s  perft d4 (verified to d2), 7 positions: 0 failing  [548 s]
+fullchess-light.com promotion    ok       4 s  129 keys, 0 failing
+fullchess-light.com random       ok      14 s  40 games, 0 failing; moves=3520, illegal=1907, mate=0, stale=2, castle=14, ep=10, promo=18
+fullchess-light.com targeted     ok       1 s  failing: 0
+fullchess.bin    keys         ok       7 s  20 games, 0 failing; recovery 20/20 ok; played=407, rejected=215, stray=1259, accidental=6
+fullchess.bin    perft        ok     389 s  perft d4 (verified to d2), 7 positions: 0 failing  [389 s]
+fullchess.bin    promotion    ok       5 s  129 keys, 0 failing
+fullchess.bin    random       ok      16 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fullchess.bin    random/quiet ok      22 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+fullchess.bin    targeted     ok       4 s  failing: 0
+fullchess.com    keys         ok       5 s  20 games, 0 failing; recovery 20/20 ok; played=385, rejected=243, stray=1138, accidental=5
+fullchess.com    perft        ok     389 s  perft d4 (verified to d2), 7 positions: 0 failing  [389 s]
+fullchess.com    promotion    ok       3 s  129 keys, 0 failing
+fullchess.com    random       ok      12 s  40 games, 0 failing; moves=2864, illegal=1508, mate=2, stale=1, castle=17, ep=6, promo=11
+fullchess.com    random/quiet ok      16 s  40 games, 0 failing; moves=3393, illegal=1756, mate=0, stale=0, castle=1, ep=0, promo=0, f
+fullchess.com    targeted     ok       3 s  failing: 0
+# 9c. Edge-case tests (tools/edge/), same commands and seeds as Part 8: e2e.py fullchess 32,903 attempts (360
+# game ends with # or =), fullchess-light 31,649, fullchess-cpu 25,401 (8,898 computer moves), fullchess-cpu3
+# 5,062 (1,862 computer moves): 0 failing, and every count (attempts, played, refused, computer moves, game
+# ends) per file identical to Part 8. edgeperft.py depth 3 on the 61 positions, every child position
+# compared: 479,839 leaves per version, 0 failing. fifty_real.py (fullchess, boot and DOS): 0 failing.
+# promo_random.py (fullchess-cpu3): 102 attempts, 0 legal moves refused.
+
+# Part 10: the machine-code check against Toledo Atomchess (3 December 2026, night; see docs/DEVLOG.tr.md).
+# Zero-cost changes so that no run of 4+ identical instructions is left (sizes unchanged: 434, 481, 456, 502 B):
+# fill with mov ax,di, set-up loop with mov di before mov si, BIOS echo with mov bh,0 before mov ah,0x0e, direction
+# counter in DL instead of DH from 2 plies on. tools/overlap.py, runs of 4+ identical instructions (addresses ignored),
+# worst case over the Atomchess builds (boot 356 B, HACK boot 330 B, COM 352 B, HACK COM 326 B, Reloaded 779 B):
+#   version            GitHub version   after round 1   after round 2   now
+#   fullchess-light    35 / 12 B        24 / 12 B       24 / 12 B       0 / 0 B   (boot / .COM)
+#   fullchess          35 / 12 B        24 / 12 B       24 / 12 B       0 / 0 B
+#   fullchess-cpu      38 / 19 B        20 / 18 B       20 / 18 B       0 / 0 B
+#   fullchess-cpu3     38 / 19 B        27 / 19 B       27 / 19 B       0 / 0 B
+# Longest identical byte run now: 4-5 B (mov ah,0 / int 16h / pusha; xor ch,0x20 / inc cx; and al,0x88 / jz / mov al,).
+# Equivalence with Part 9: bash test.sh 24 of 24 lines identical; python3 tools/check.py full 38 of 38 passed
+# (1046 s), every line with the same counts; tools/edge/ e2e.py, edgeperft.py (61 positions, depth 3, 479,839
+# leaves per version), fifty_real.py and promo_random.py: every result line identical to Part 9, 0 failing.
+# Also tried and not taken: the 1-ply computer with the two-player piece codes (ordered capture test 18 bytes):
+# same 30 test games as fullchess-cpu (test.sh line identical), but 459 / 444 B instead of 456 / 439 B.

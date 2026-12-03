@@ -1,0 +1,4 @@
+*.bin binary
+*.com binary
+*.img binary
+*.sh text eol=lf
